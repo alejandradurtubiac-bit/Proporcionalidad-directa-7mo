@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Actividad interactiva de proporcionalidad directa para 7.º básico.">
+<title>¡Emprendamos con los jugos! | Matemática 7.º básico</title>
+<style>
+:root{--ink:#243047;--muted:#637087;--pink:#ff6685;--orange:#ffad5c;--mint:#dff7eb;--cream:#fffaf2;--blue:#e8f2ff;--line:#e8eaf0;--green:#16845b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#fff7ec,#f2f8ff);color:var(--ink);line-height:1.55}
+.wrap{width:min(960px,92%);margin:auto;padding:24px 0 56px}
+.hero{background:linear-gradient(120deg,#ffdc9d,#ffc3ce);border-radius:26px;padding:30px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:center;box-shadow:0 12px 30px #26334a12}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:8px 0 12px}
+.hero p{max-width:580px;margin:0}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:.78rem}
+.illustration{text-align:center;font-size:clamp(4rem,12vw,7rem);filter:drop-shadow(0 8px 5px #9b563333)}
+.pill{display:inline-block;background:#ffffffa8;border-radius:99px;padding:6px 12px;font-size:.82rem;font-weight:750}
+.progress-area{margin:20px 2px 26px}
+.progress-top{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted);gap:12px}
+.track{height:10px;background:#e5e8ee;border-radius:20px;overflow:hidden;margin-top:7px}
+#progress{height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--orange));transition:width .3s}
+.card{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,28px);margin:18px 0;box-shadow:0 8px 24px #26334a0b}
+h2{margin:0 0 10px;font-size:1.45rem}
+h3{margin:18px 0 8px;font-size:1.08rem}
+.lead{color:var(--muted);margin-top:0}
+.story{background:var(--cream);border-left:5px solid var(--orange);padding:14px 16px;border-radius:12px}
+.recipe{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:var(--blue);padding:14px;border-radius:14px;text-align:center}
+.stat strong{display:block;font-size:1.5rem}
+.stat span{font-size:.86rem;color:var(--muted)}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 17px;font-weight:750;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(.97);transform:translateY(-1px)}
+.primary{background:var(--pink);color:white}
+.secondary{background:#edf1f7;color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #477dd5;outline-offset:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=number],input[type=text]{width:min(100%,260px);padding:11px 12px;border:1px solid #cbd2de;border-radius:10px;font:inherit}
+.feedback{margin-top:12px;padding:12px 14px;border-radius:12px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:#e5f7ee;color:#116b49}
+.feedback.try{background:#fff1dc;color:#83520b}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border:1px solid var(--line);padding:10px;text-align:center}
+th{background:#f2f5fa}
+td input{width:85px!important;text-align:center;padding:8px!important}
+.question{padding:16px;background:#f8f9fc;border-radius:15px;margin:14px 0}
+.options{display:grid;gap:8px;margin-top:10px}
+.option{display:flex;align-items:flex-start;gap:10px;background:white;border:1px solid var(--line);padding:11px;border-radius:11px;cursor:pointer}
+.option input{margin-top:5px;accent-color:var(--pink)}
+.option:has(input:checked){border-color:var(--pink);background:#fff4f6}
+.hidden{display:none}
+.score{font-size:2rem;font-weight:850;color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.illustration{font-size:4.5rem}.recipe{grid-template-columns:1fr}.progress-top{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+  <div>
+    <span class="pill">MATEMÁTICA · 7.º BÁSICO</span>
+    <h1>¡Emprendamos<br>con los jugos! 🍊</h1>
+    <p>¿Te atreves a organizar un puesto de jugos para la feria de tu colegio? Usa las matemáticas para tomar buenas decisiones.</p>
+  </div>
+  <div class="illustration" aria-hidden="true">🍓🥤🍊</div>
+</header>
+
+<div class="progress-area" aria-label="Progreso de la actividad">
+  <div class="progress-top"><span id="stepLabel">Misión 1 de 4</span><strong id="scoreLabel">0 puntos</strong></div>
+  <div class="track"><div id="progress"></div></div>
+</div>
+
+<section class="card" id="mission1">
+  <span class="pill">MISIÓN 1 · CONOZCAMOS EL PUESTO</span>
+  <h2>Una receta para comenzar</h2>
+  <p class="lead">Antes de vender, necesitamos conocer nuestros precios.</p>
+  <div class="story">En la feria escolar venderás vasos de jugo natural. Cada vaso tendrá el mismo tamaño y costará <strong>$1.200</strong>. No hay cobros adicionales.</div>
+  <div class="recipe">
+    <div class="stat"><strong>$1.200</strong><span>por 1 vaso</span></div>
+    <div class="stat"><strong>$2.400</strong><span>por 2 vasos</span></div>
+    <div class="stat"><strong>$3.600</strong><span>por 3 vasos</span></div>
+  </div>
+  <h3>Piensa y responde</h3>
+  <p>Si compras más vasos, ¿qué sucede con el precio total?</p>
+  <div class="options" id="q1">
+    <label class="option"><input type="radio" name="a1" value="a"> El precio total aumenta en la misma proporción que la cantidad de vasos.</label>
+    <label class="option"><input type="radio" name="a1" value="b"> El precio siempre se mantiene igual.</label>
+    <label class="option"><input type="radio" name="a1" value="c"> El precio aumenta al azar.</label>
+  </div>
+  <button class="primary" onclick="checkRadio('a1','a','fb1',10,'¡Muy bien! Cada vaso agrega $1.200. La cantidad de vasos y el precio total crecen proporcionalmente.','Revisa los precios: por cada vaso adicional se suman siempre $1.200.')">Comprobar respuesta</button>
+  <div class="feedback" id="fb1" aria-live="polite"></div>
+  <div class="actions"><button class="secondary" onclick="showMission(2)">Continuar →</button></div>
+</section>
+
+<section class="card hidden" id="mission2">
+  <span class="pill">MISIÓN 2 · COMPLETA LA TABLA</span>
+  <h2>¡Llegaron los pedidos!</h2>
+  <p class="lead">Tus compañeros quieren comprar jugos para sus cursos. Completa los precios que faltan.</p>
+  <p>Recuerda: cada vaso cuesta <strong>$1.200</strong>.</p>
+  <table>
+    <thead><tr><th>Cantidad de vasos</th><th>Precio total ($)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>1.200</td></tr>
+      <tr><td>2</td><td>2.400</td></tr>
+      <tr><td>4</td><td><input type="number" id="t4" placeholder="¿?"></td></tr>
+      <tr><td>5</td><td><input type="number" id="t5" placeholder="¿?"></td></tr>
+      <tr><td>8</td><td><input type="number" id="t8" placeholder="¿?"></td></tr>
+    </tbody>
+  </table>
+  <button class="primary" onclick="checkTable()">Revisar tabla</button>
+  <div class="feedback" id="fb2" aria-live="polite"></div>
+  <h3>Observa la relación en un gráfico</h3>
+  <p>Cada punto representa una cantidad de vasos y su precio total. La recta pasa por el origen (0, 0), porque si no compras vasos, no pagas.</p>
+  <svg viewBox="0 0 520 260" role="img" aria-label="Gráfico de proporcionalidad directa: una recta que parte del origen y aumenta de manera constante" style="width:100%;max-width:560px;background:#fbfcff;border-radius:14px;border:1px solid #e8eaf0">
+    <g stroke="#e1e6ef" stroke-width="1"><path d="M55 25V215H490"/><path d="M55 177H490M55 139H490M55 101H490M55 63H490M55 25H490"/></g>
+    <g fill="#637087" font-size="11" text-anchor="end"><text x="48" y="219">0</text><text x="48" y="181">2.400</text><text x="48" y="143">4.800</text><text x="48" y="105">7.200</text><text x="48" y="67">9.600</text></g>
+    <g fill="#637087" font-size="11" text-anchor="middle"><text x="55" y="232">0</text><text x="109" y="232">1</text><text x="163" y="232">2</text><text x="271" y="232">4</text><text x="325" y="232">5</text><text x="487" y="232">8</text></g>
+    <path d="M55 215L487 63" fill="none" stroke="#ff6685" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="#ff6685" stroke="white" stroke-width="2"><circle cx="109" cy="196" r="5"/><circle cx="163" cy="177" r="5"/><circle cx="271" cy="139" r="5"/><circle cx="325" cy="120" r="5"/><circle cx="487" cy="63" r="5"/></g>
+    <g fill="#243047" font-size="11"><text x="275" y="253" text-anchor="middle">Cantidad de vasos</text><text transform="translate(13 125) rotate(-90)" text-anchor="middle">Precio total ($)</text></g>
+  </svg>
+  <p class="lead">¿Qué observas? Cuando la cantidad de vasos aumenta, el precio aumenta siguiendo una línea recta que comienza en cero.</p>
+  <div class="question">
+    <strong>Descubre la regla:</strong>
+    <p>¿Qué operación permite calcular el precio total a partir de la cantidad de vasos?</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="a2" value="a"> Multiplicar la cantidad de vasos por 1.200.</label>
+      <label class="option"><input type="radio" name="a2" value="b"> Sumar siempre 100.</label>
+      <label class="option"><input type="radio" name="a2" value="c"> Dividir la cantidad de vasos por 1.200.</label>
+    </div>
+    <button class="secondary" onclick="checkRadio('a2','a','fb2b',5,'¡Exacto! Precio total = cantidad de vasos × 1.200.','Piensa cuánto cuesta un vaso y cuántas veces se repite ese precio.')">Comprobar regla</button>
+    <div class="feedback" id="fb2b" aria-live="polite"></div>
+  </div>
+  <div class="actions"><button class="secondary" onclick="showMission(1)">← Volver</button><button class="primary" onclick="showMission(3)">Continuar →</button></div>
+</section>
+
+<section class="card hidden" id="mission3">
+  <span class="pill">MISIÓN 3 · DETECTIVES DE LA PROPORCIONALIDAD</span>
+  <h2>¿Todas las ofertas son proporcionales?</h2>
+  <p class="lead">No todas las situaciones en las que aumenta una cantidad son de proporcionalidad directa. ¡Investiga!</p>
+  <div class="question">
+    <strong>Situación A</strong>
+    <p>Una botella de agua cuesta $800. Cada botella adicional cuesta lo mismo.</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="a3" value="si"> Sí, es una relación directamente proporcional.</label>
+      <label class="option"><input type="radio" name="a3" value="no"> No, no es directamente proporcional.</label>
+    </div>
+  </div>
+  <div class="question">
+    <strong>Situación B</strong>
+    <p>Un taxi cobra $1.000 de bajada de bandera y $500 por cada kilómetro recorrido.</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="a4" value="si"> Sí, es una relación directamente proporcional.</label>
+      <label class="option"><input type="radio" name="a4" value="no"> No, no es directamente proporcional.</label>
+    </div>
+  </div>
+  <button class="primary" onclick="checkDetective()">Comprobar respuestas</button>
+  <div class="feedback" id="fb3" aria-live="polite"></div>
+  <div class="story"><strong>Pista:</strong> En una proporcionalidad directa, al dividir una magnitud por la otra se obtiene siempre el mismo número. Además, si una cantidad se duplica, la otra también.</div>
+  <div class="actions"><button class="secondary" onclick="showMission(2)">← Volver</button><button class="primary" onclick="showMission(4)">Último desafío →</button></div>
+</section>
+
+<section class="card hidden" id="mission4">
+  <span class="pill">MISIÓN 4 · EL GRAN PEDIDO</span>
+  <h2>¡Un pedido para todo el curso!</h2>
+  <p class="lead">El 7.º básico quiere comprar 12 vasos para compartir. ¡Ayuda a calcular el total!</p>
+  <div class="story">Cada vaso cuesta $1.200. El curso necesita 12 vasos y quiere saber cuánto dinero debe reunir.</div>
+  <label for="finalAnswer">¿Cuál será el precio total?</label>
+  <input type="number" id="finalAnswer" placeholder="Escribe el precio en pesos">
+  <button class="primary" onclick="checkFinal()">Enviar respuesta</button>
+  <div class="feedback" id="fb4" aria-live="polite"></div>
+  <div class="question">
+    <strong>Para cerrar, completa la idea:</strong>
+    <p>Dos magnitudes son directamente proporcionales cuando...</p>
+    <div class="options">
+      <label class="option"><input type="radio" name="a5" value="a"> Su cociente se mantiene constante.</label>
+      <label class="option"><input type="radio" name="a5" value="b"> Una aumenta y la otra siempre disminuye.</label>
+      <label class="option"><input type="radio" name="a5" value="c"> Sus valores cambian sin ninguna regla.</label>
+    </div>
+    <button class="secondary" onclick="checkRadio('a5','a','fb5',10,'¡Excelente! Esa es una característica fundamental de la proporcionalidad directa.','Recuerda: precio ÷ cantidad debe dar siempre el mismo valor.')">Comprobar concepto</button>
+    <div class="feedback" id="fb5" aria-live="polite"></div>
+  </div>
+  <div class="actions"><button class="secondary" onclick="showMission(3)">← Volver</button><button class="primary" onclick="finish()">Finalizar actividad</button></div>
+</section>
+
+<section class="card hidden" id="results">
+  <span class="pill">¡MISIÓN COMPLETADA!</span>
+  <h2>¡Buen trabajo, emprendedor/a! 🎉</h2>
+  <p>Has terminado los desafíos del puesto de jugos.</p>
+  <p class="score"><span id="finalScore">0</span> puntos</p>
+  <p id="resultMessage"></p>
+  <div class="story"><strong>Recuerda:</strong> en una proporcionalidad directa, la razón entre las magnitudes correspondientes es constante. Podemos expresarla como <strong>y = k · x</strong>, donde <strong>k</strong> es la constante de proporcionalidad.</div>
+  <h3>Reflexiona sobre tu aprendizaje</h3>
+  <p>¿En qué otra situación de tu vida cotidiana podrías encontrar proporcionalidad directa?</p>
+  <textarea id="reflection" rows="3" style="width:100%;padding:12px;border:1px solid #cbd2de;border-radius:10px;font:inherit" placeholder="Escribe aquí tu ejemplo..."></textarea>
+  <div class="actions"><button class="primary" onclick="window.print()">Imprimir mi resultado</button><button class="secondary" onclick="restart()">Volver a comenzar</button></div>
+</section>
+<footer>Actividad de Matemática · Proporcionalidad directa · 7.º básico</footer>
+</main>
+<script>
+let score=0;
+const awarded=new Set();
+function award(key,points){if(!awarded.has(key)){score+=points;awarded.add(key);document.getElementById('scoreLabel').textContent=score+' puntos';}}
+function feedback(id,msg,good){const el=document.getElementById(id);el.textContent=msg;el.className='feedback show '+(good?'good':'try');}
+function checkRadio(name,correct,id,points,success,hint){
+ const selected=document.querySelector('input[name="'+name+'"]:checked');
+ if(!selected){feedback(id,'Selecciona una alternativa antes de comprobar.',false);return;}
+ const good=selected.value===correct;
+ if(good)award(name,points);
+ feedback(id,good?success:hint,good);
+}
+function showMission(n){
+ document.querySelectorAll('main section.card').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(n===5?'results':'mission'+n).classList.remove('hidden');
+ document.getElementById('stepLabel').textContent=n===5?'Actividad finalizada':'Misión '+n+' de 4';
+ document.getElementById('progress').style.width=(n===5?100:(n-1)*25)+'%';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function checkTable(){
+ const vals=[['t4',4800],['t5',6000],['t8',9600]];
+ let all=true;
+ vals.forEach(([id,answer])=>{const el=document.getElementById(id);if(Number(el.value)!==answer){all=false;el.style.borderColor='#d97706';}else{el.style.borderColor='#16845b';}});
+ if(all){award('table',15);feedback('fb2','¡Tabla correcta! Multiplicaste cada cantidad por $1.200. Has ganado 15 puntos.',true);}
+ else feedback('fb2','Aún hay algún valor por corregir. Multiplica cada cantidad de vasos por 1.200 y vuelve a intentarlo.',false);
+}
+function checkDetective(){
+ const a=document.querySelector('input[name="a3"]:checked');
+ const b=document.querySelector('input[name="a4"]:checked');
+ if(!a||!b){feedback('fb3','Responde las dos situaciones para continuar.',false);return;}
+ const one=a.value==='si',two=b.value==='no';
+ if(one)award('detectiveA',5);if(two)award('detectiveB',5);
+ feedback('fb3',(one&&two?'¡Muy bien!': 'Revisa las explicaciones. ')+(one?'La situación A sí es proporcional: el precio por botella es constante.':'En A, cada botella cuesta siempre lo mismo. ')+(two?'La situación B no es proporcional porque existe un cobro fijo inicial.':'En B, el cobro fijo de $1.000 hace que el cociente no sea constante.'),one&&two);
+}
+function checkFinal(){
+ const val=Number(document.getElementById('finalAnswer').value);
+ if(val===14400){award('final',15);feedback('fb4','¡Correcto! 12 × 1.200 = $14.400. ¡Pedido listo!',true);}
+ else feedback('fb4','Inténtalo nuevamente: calcula 12 veces el precio de un vaso ($1.200).',false);
+}
+function finish(){
+ const unanswered=!document.querySelector('input[name="a5"]:checked');
+ if(unanswered){feedback('fb5','Responde la pregunta final antes de terminar.',false);return;}
+ showMission(5);
+ document.getElementById('finalScore').textContent=score;
+ document.getElementById('resultMessage').textContent=score>=45?'¡Excelente trabajo! Comprendiste muy bien la proporcionalidad directa.':score>=25?'¡Buen avance! Revisa las pistas y sigue practicando.':'¡Gracias por participar! Lo importante es revisar los ejemplos y seguir aprendiendo.';
+}
+function restart(){score=0;awarded.clear();document.querySelectorAll('input').forEach(i=>{if(i.type==='radio')i.checked=false;else i.value='';i.style.borderColor='';});document.querySelectorAll('.feedback').forEach(f=>{f.className='feedback';f.textContent='';});document.getElementById('scoreLabel').textContent='0 puntos';document.getElementById('reflection').value='';showMission(1);}
+</script>
+</body>
+</html>
